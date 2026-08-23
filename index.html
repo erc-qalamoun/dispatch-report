@@ -331,7 +331,7 @@
     <div>
       <h1>تقرير عمليات القلمون</h1>
       <div class="meta">
-        <span>آخر تحديث: <b id="metaGeneratedAt">2026-08-23 21:11</b></span>
+        <span>آخر تحديث: <b id="metaGeneratedAt">2026-08-23 23:04</b></span>
         <span>المصدر: <b id="metaSource">لم يتم تحميل أي ملف بعد — اضغطي 'اختيار ملف' فوق</b></span>
       </div>
     </div>
@@ -537,7 +537,9 @@ function renderEmptyRowsWarning(){
   const el = document.getElementById("emptyRowsWarning");
   if(!EMPTY_ROWS.length){ el.classList.remove("show"); el.innerHTML=""; return; }
   const plural = EMPTY_ROWS.length === 1 ? "سطر واحد فارغ بالكامل" : `${EMPTY_ROWS.length} أسطر فارغة بالكامل`;
-  el.innerHTML = `⚠️ تنبيه: يوجد <b>${plural}</b> ضمن نطاق البيانات في صفحة dispatch (رقم السطر بملف الإكسل: <span class="rows">${EMPTY_ROWS.join('، ')}</span>) — لا تحتوي على أي بيانات (لا تاريخ، لا اسم مريض، لا نوع مهمة...) سوى رقمها التسلسلي في عمود "الرقم". لذلك <b>لم تُحتسب كمهمات</b> في هذا التقرير. إذا كانت بيانات هذه الأسطر انمسحت بالغلط، عبّيها بملف الإكسل الأصلي وبيصير عدّها صحيحاً بالتقرير القادم.`;
+  const ids = EMPTY_ROWS.map(r => norm(r.id)).join('، ');
+  const rowsDetail = EMPTY_ROWS.map(r => `الرقم ${norm(r.id)} (السطر الفعلي A${r.excel_row} بملف الإكسل)`).join('، ');
+  el.innerHTML = `⚠️ تنبيه: يوجد <b>${plural}</b> ضمن نطاق البيانات في صفحة dispatch — لا تحتوي على أي بيانات (لا تاريخ، لا اسم مريض، لا نوع مهمة...) سوى رقمها بعمود "الرقم". الأرقام الناقصة من "رقم المهمة": <span class="rows">${ids}</span>. لذلك <b>لم تُحتسب كمهمات</b> في هذا التقرير. للوصول إليها مباشرة بملف الإكسل: <span class="rows">${rowsDetail}</span>. إذا كانت بياناتها انمسحت بالغلط، عبّيها بالملف الأصلي وبيصير عدّها صحيحاً بالتقرير القادم.`;
   el.classList.add("show");
 }
 
@@ -1041,7 +1043,7 @@ function extractRecordsFromSheet(aoa){
   for(let i=2; i<=lastIdx; i++){
     const row = aoa[i] || [];
     const excelRow = i + 1;
-    if(!rowHasDataJS(row)){ emptyRows.push(excelRow); continue; }
+    if(!rowHasDataJS(row)){ emptyRows.push({excel_row: excelRow, id: row[0]}); continue; }
     const rec = {};
     FIELDS_DEF.forEach(([name, idx, kind]) => { rec[name] = cellValueJS(row, idx, kind); });
     let refYear = currentYear;
