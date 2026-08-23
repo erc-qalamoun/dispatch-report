@@ -331,7 +331,7 @@
     <div>
       <h1>تقرير عمليات القلمون</h1>
       <div class="meta">
-        <span>آخر تحديث: <b id="metaGeneratedAt">2026-08-23 00:04</b></span>
+        <span>آخر تحديث: <b id="metaGeneratedAt">2026-08-23 21:11</b></span>
         <span>المصدر: <b id="metaSource">لم يتم تحميل أي ملف بعد — اضغطي 'اختيار ملف' فوق</b></span>
       </div>
     </div>
@@ -476,6 +476,7 @@
             <th data-key="zone">النطاق <span class="arrow">↕</span></th>
             <th data-key="vehicle">رقم الآلية <span class="arrow">↕</span></th>
             <th data-key="shift">الدوام</th>
+            <th data-key="receiver_name">اسم متلقي المهمة</th>
             <th data-key="officer">مسؤول المهمة</th>
             <th data-key="driver">السائق</th>
             <th data-key="paramedic1">المسعف 1</th>
@@ -754,6 +755,7 @@ function renderTable(rows){
       <td>${norm(r.zone)}</td>
       <td>${norm(r.vehicle)}</td>
       <td>${norm(r.shift)}</td>
+      <td>${norm(r.receiver_name)}</td>
       <td>${norm(r.officer)}</td>
       <td>${norm(r.driver)}</td>
       <td>${norm(r.paramedic1)}</td>
